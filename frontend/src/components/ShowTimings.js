@@ -1,80 +1,134 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
-import { useAuth } from '../context/AuthContext';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import MovieHeader from "./MovieHeader";
+import DateSelector from "./DateSelector";
+import TheatreCard from "./TheatreCard";
+import "./ShowTimings.css";
 
 function ShowTimings() {
   const { movieId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
+
+  const city = searchParams.get("city");
+
   const [shows, setShows] = useState([]);
   const [movie, setMovie] = useState(null);
+  const [selectedDateKey, setSelectedDateKey] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const city = searchParams.get('city');
+  const fetchedRef = useRef(false);
 
-  useEffect(() => {
-    fetchMovie();
-    fetchShows();
-  }, [movieId, city]);
+  /* ================= FETCH DATA ================= */
 
-  const fetchMovie = async () => {
+  const fetchMovie = useCallback(async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:8090/api/movies/${movieId}`
-      );
-      setMovie(response.data);
+      const res = await axios.get(`http://localhost:8090/api/movies/${movieId}`);
+      setMovie(res.data);
     } catch (err) {
-      console.error('Failed to fetch movie:', err);
+      console.error("Error fetching movie:", err);
     }
-  };
+  }, [movieId]);
 
-  const fetchShows = async () => {
+  const fetchShows = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get(
+      const res = await axios.get(
         `http://localhost:8090/api/shows?movieId=${movieId}&city=${city}`
       );
-      setShows(response.data);
+      setShows(res.data);
       setError(null);
     } catch (err) {
-      setError('Failed to load show timings. Please try again.');
-      console.error(err);
+      setError("Failed to load show timings.");
     } finally {
       setLoading(false);
     }
+  }, [movieId, city]);
+
+  useEffect(() => {
+    if (fetchedRef.current) return;
+    fetchedRef.current = true;
+
+    fetchMovie();
+    fetchShows();
+  }, [fetchMovie, fetchShows]);
+
+  /* ================= DATE LOGIC ================= */
+
+  const getDateKey = (dateStr) =>
+    new Date(dateStr).toISOString().split("T")[0];
+
+  const formatDateChip = (dateKey) => {
+    const d = new Date(dateKey);
+    return {
+      day: d.toLocaleDateString("en-IN", { weekday: "short" }),
+      date: d.getDate()
+    };
   };
 
-  const formatDateTime = (dateTimeString) => {
-    const date = new Date(dateTimeString);
-    return date.toLocaleString('en-IN', {
-      weekday: 'short',
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+  const formatTimeOnly = (dateStr) =>
+    new Date(dateStr).toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
     });
-  };
+
+  const dateKeys = useMemo(() => {
+    return [...new Set(shows.map(s => getDateKey(s.showTime)))].sort();
+  }, [shows]);
+
+  useEffect(() => {
+    if (!selectedDateKey && dateKeys.length > 0) {
+      setSelectedDateKey(dateKeys[0]);
+    }
+  }, [dateKeys, selectedDateKey]);
+
+  const filteredShows = useMemo(() => {
+    if (!selectedDateKey) return shows;
+    return shows.filter(s => getDateKey(s.showTime) === selectedDateKey);
+  }, [shows, selectedDateKey]);
+
+  /* ================= GROUP BY THEATRE ================= */
+
+  const theatreGroups = useMemo(() => {
+    const grouped = filteredShows.reduce((acc, show) => {
+      const id = show.theatre?.id;
+      if (!acc[id]) {
+        acc[id] = {
+          theatre: show.theatre,
+          shows: []
+        };
+      }
+      acc[id].shows.push(show);
+      return acc;
+    }, {});
+    return Object.values(grouped);
+  }, [filteredShows]);
+
+  /* ================= NAVIGATION ================= */
 
   const handleBookNow = (showId) => {
     if (!isAuthenticated) {
-      // Redirect to login with return path
-      navigate('/login', { state: { from: { pathname: `/booking/${showId}` } } });
+      navigate("/login", {
+        state: { from: { pathname: `/booking/${showId}` } }
+      });
       return;
     }
     navigate(`/booking/${showId}`);
   };
 
+  /* ================= RENDER ================= */
+
   if (loading) {
     return (
       <div className="main-content">
         <div className="container text-center">
-          <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </div>
+          <div className="spinner-border text-danger" role="status"></div>
+          <p className="mt-3 text-muted">Loading show timings...</p>
         </div>
       </div>
     );
@@ -84,147 +138,49 @@ function ShowTimings() {
     return (
       <div className="main-content">
         <div className="container">
-          <div className="alert alert-danger" role="alert">
-            {error}
-          </div>
+          <div className="alert alert-danger">{error}</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="main-content" style={{ paddingTop: '40px', paddingBottom: '60px' }}>
+    <div className="showtimes-page">
       <div className="container">
-        {movie && (
-          <div className="card mb-5 shadow-lg border-0" style={{ borderRadius: '16px', overflow: 'hidden' }}>
-            <div className="row g-0">
-              <div className="col-md-3" style={{
-                background: `linear-gradient(135deg, var(--bms-red) 0%, var(--bms-red-dark) 100%)`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '64px'
-              }}>
-                🎬
-              </div>
-              <div className="col-md-9">
-                <div className="card-body p-4">
-                  <h2 className="card-title mb-3" style={{ color: '#1A1A1A', fontWeight: '700' }}>
-                    {movie.name}
-                  </h2>
-                  <div className="mb-3">
-                    <span className="badge bg-secondary me-2" style={{ fontSize: '13px', padding: '8px 14px' }}>
-                      {movie.language}
-                    </span>
-                    <span className="badge bg-info me-2" style={{ fontSize: '13px', padding: '8px 14px' }}>
-                      {movie.genre}
-                    </span>
-                    <span className="text-muted ms-2">
-                      <i className="bi bi-clock me-1"></i>
-                      {movie.duration} min
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+
+        <MovieHeader movie={movie} city={city} />
+
+        {dateKeys.length > 0 && (
+          <DateSelector
+            dateOptions={dateKeys}
+            selectedDate={selectedDateKey}
+            onDateChange={setSelectedDateKey}
+            formatDateChip={formatDateChip}
+          />
+        )}
+
+        {theatreGroups.length === 0 && (
+          <div className="alert alert-info mt-4">
+            No shows available for this date in {city}.
           </div>
         )}
 
-        <div className="d-flex justify-content-between align-items-center mb-4">
-          <div>
-            <h3 style={{ color: '#1A1A1A', fontWeight: '700', marginBottom: '4px' }}>
-              Show Timings in {city}
-            </h3>
-            <p className="text-muted">Select a show time to book your tickets</p>
-          </div>
-        </div>
+        {theatreGroups.length > 0 && (
+          <div className="theatres-section">
+            <h6 className="mb-4">Select Theatre</h6>
 
-        {shows.length === 0 ? (
-          <div className="alert alert-info d-flex align-items-center" role="alert" style={{
-            borderRadius: '12px',
-            padding: '30px',
-            background: 'linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%)',
-            border: 'none'
-          }}>
-            <i className="bi bi-calendar-x me-3" style={{ fontSize: '24px' }}></i>
-            <div>
-              <strong>No shows available</strong>
-              <p className="mb-0 mt-1">No shows available for this movie in {city}.</p>
-            </div>
-          </div>
-        ) : (
-          <div className="row g-4">
-            {shows.map((show) => (
-              <div key={show.id} className="col-lg-4 col-md-6">
-                <div className="show-time-card">
-                  <div className="d-flex justify-content-between align-items-start mb-3">
-                    <div>
-                      <h5 style={{ color: '#1A1A1A', fontWeight: '600', marginBottom: '8px' }}>
-                        {show.theatre.name}
-                      </h5>
-                      <p className="text-muted mb-0" style={{ fontSize: '13px' }}>
-                        <i className="bi bi-geo-alt me-1"></i>
-                        {city}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mb-3" style={{
-                    padding: '12px',
-                    background: '#f8f9fa',
-                    borderRadius: '8px',
-                    border: '1px solid #e9ecef'
-                  }}>
-                    <div style={{ fontSize: '12px', color: '#6c757d', marginBottom: '4px' }}>
-                      <i className="bi bi-calendar3 me-1"></i>
-                      Show Time
-                    </div>
-                    <div style={{ fontSize: '16px', fontWeight: '600', color: '#1A1A1A' }}>
-                      {formatDateTime(show.showTime)}
-                    </div>
-                  </div>
-
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                      <div style={{ fontSize: '12px', color: '#6c757d', marginBottom: '4px' }}>
-                        Available Seats
-                      </div>
-                      <div style={{ fontSize: '20px', fontWeight: '700', color: show.availableSeats > 0 ? 'var(--seat-available)' : '#dc3545' }}>
-                        {show.availableSeats}
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    className="btn btn-success w-100"
-                    onClick={() => handleBookNow(show.id)}
-                    disabled={show.availableSeats === 0}
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: '600',
-                      padding: '12px',
-                      background: 'linear-gradient(135deg, var(--bms-red) 0%, var(--bms-red-dark) 100%)',
-                      border: 'none'
-                    }}
-                  >
-                    {show.availableSeats > 0 ? (
-                      <>
-                        <i className="bi bi-ticket-perforated me-2"></i>
-                        Book Now
-                      </>
-                    ) : (
-                      <>
-                        <i className="bi bi-x-circle me-2"></i>
-                        Sold Out
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+            {theatreGroups.map(group => (
+              <TheatreCard
+                key={group.theatre.id}
+                group={group}
+                city={city}
+                formatShowTime={formatTimeOnly}
+                onBookNow={handleBookNow}
+              />
             ))}
           </div>
         )}
+
       </div>
     </div>
   );

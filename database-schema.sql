@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS movies (
     name VARCHAR(255) NOT NULL,
     language ENUM('TELUGU', 'HINDI') NOT NULL,
     genre VARCHAR(255) NOT NULL,
-    duration INT NOT NULL
+    duration INT NOT NULL,
+    UNIQUE KEY uq_movies_name_language (name, language)
 );
 
 -- Theatres Table

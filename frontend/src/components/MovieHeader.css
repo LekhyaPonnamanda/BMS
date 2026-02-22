@@ -1,0 +1,113 @@
+.hero {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.4);
+  transform: scale(1.2);
+}
+
+.hero-overlay {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: white;
+}
+
+.hero-poster {
+  width: 140px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pill {
+  background: rgba(255,255,255,0.15);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.duration {
+  opacity: 0.85;
+}
+
+.hero-city {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.hero {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  color: white;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.4);
+  transform: scale(1.2);
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 60px;
+}
+
+.poster {
+  width: 200px;
+  height: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.info h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+  color:blue;
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  opacity: 0.9;
+  color:black;
+  margin-bottom: 12px;
+}
+
+.city {
+  font-size: 16px;
+  opacity: 0.85;
+}

@@ -6,11 +6,16 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @Entity
-@Table(name = "movies")
+@Table(name = "movies",uniqueConstraints= {
+        @UniqueConstraint(columnNames = {"name", "language"})
+})
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "poster_url")
+    private String posterUrl;
 
     @NotBlank(message = "Movie name is required")
     @Column(nullable = false)
@@ -33,12 +38,14 @@ public class Movie {
     public Movie() {
     }
 
-    public Movie(String name, Language language, String genre, Integer duration) {
-        this.name = name;
-        this.language = language;
-        this.genre = genre;
-        this.duration = duration;
-    }
+    public Movie(String name, Language language, String genre,
+             Integer duration, String posterUrl) {
+    this.name = name;
+    this.language = language;
+    this.genre = genre;
+    this.duration = duration;
+    this.posterUrl = posterUrl;
+}
 
     // Getters and Setters
     public Long getId() {
@@ -81,8 +88,19 @@ public class Movie {
         this.duration = duration;
     }
 
-    public enum Language {
-        TELUGU, HINDI
-    }
+    public String getPosterUrl() {
+    return posterUrl;
+}
+
+public void setPosterUrl(String posterUrl) {
+    this.posterUrl = posterUrl;
+}
+   public enum Language {
+    TELUGU,
+    HINDI,
+    TAMIL,
+    KANNADA,
+    ENGLISH
+}
 }
 

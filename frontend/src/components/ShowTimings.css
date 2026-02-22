@@ -1,0 +1,111 @@
+.showtimes-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* HERO */
+.showtimes-hero {
+  background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+  color: white;
+  padding: 32px 0;
+}
+
+.hero-content {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-details h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-location {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* DATE STRIP */
+.date-strip {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.date-pill {
+  background: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  min-width: 80px;
+  text-align: center;
+}
+
+.date-pill.active {
+  background: #e71a3f;
+  color: white;
+  border-color: #e71a3f;
+}
+
+/* BODY */
+.showtimes-body {
+  padding: 24px 0 60px;
+}
+
+.theatre-row {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+}
+
+.theatre-info {
+  margin-bottom: 14px;
+}
+
+.theatre-info h5 {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.theatre-info p {
+  font-size: 13px;
+  color: #777;
+}
+
+/* TIME GRID */
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.time-btn {
+  background: #f1fff7;
+  border: 1px solid #d7efe3;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #0f6d3e;
+  cursor: pointer;
+  min-width: 100px;
+  transition: all 0.2s ease;
+}
+
+.time-btn:hover {
+  background: #e7fbf1;
+  transform: translateY(-1px);
+}
+
+.time-btn.sold-out {
+  background: #fff5f5;
+  border-color: #f3c2c2;
+  color: #a33a3a;
+  cursor: not-allowed;
+}

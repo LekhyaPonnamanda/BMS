@@ -74,7 +74,7 @@ function Navbar() {
           to="/"
           style={{ fontSize: '28px', fontWeight: '700', letterSpacing: '-0.5px' }}
         >
-          BookMyShow
+          MovieMatrix
         </Link>
 
         <button

@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+
+const DEFAULT_POSTER =
+  "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-image,i-discovery-catalog@@icons@@like_202006280402.png,lx-24,ly-617,w-29,l-end:l-text,ie-MjAuMksrIExpa2Vz,fs-29,co-FFFFFF,ly-612,lx-70,pa-8_0_0_0,l-end/et00424011-jyaeufjuzh-portrait.jpg";
 
 function MovieList() {
   const [movies, setMovies] = useState([]);
@@ -12,26 +15,33 @@ function MovieList() {
   const city = searchParams.get('city');
   const language = searchParams.get('language');
 
-  useEffect(() => {
-    fetchMovies();
-  }, [language]);
+  const fetchedRef = useRef(false);
 
-  const fetchMovies = async () => {
+  const fetchMovies = useCallback(async () => {
     try {
       setLoading(true);
+
       const url = language
         ? `http://localhost:8090/api/movies?language=${language}`
         : 'http://localhost:8090/api/movies';
+
       const response = await axios.get(url);
+
       setMovies(response.data);
       setError(null);
     } catch (err) {
       setError('Failed to load movies. Please try again.');
-      console.error(err);
+      console.error('Error fetching movies:', err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [language]);
+
+  useEffect(() => {
+    if (fetchedRef.current) return;
+    fetchedRef.current = true;
+    fetchMovies();
+  }, [fetchMovies]);
 
   const handleMovieClick = (movieId) => {
     navigate(`/shows/${movieId}?city=${city}`);
@@ -64,6 +74,7 @@ function MovieList() {
   return (
     <div className="main-content" style={{ paddingTop: '40px', paddingBottom: '60px' }}>
       <div className="container">
+
         <div className="d-flex justify-content-between align-items-center mb-5 flex-wrap">
           <div>
             <h2 style={{ color: '#1A1A1A', fontWeight: '700', marginBottom: '8px' }}>
@@ -71,97 +82,63 @@ function MovieList() {
             </h2>
             <p className="text-muted">Discover and book your favorite movies</p>
           </div>
+
           {language && (
             <span className="badge bg-primary fs-6" style={{ padding: '10px 20px' }}>
-              <i className="bi bi-funnel-fill me-2"></i>
               Filter: {language}
             </span>
           )}
         </div>
 
         {movies.length === 0 ? (
-          <div className="alert alert-info d-flex align-items-center" role="alert" style={{ 
-            borderRadius: '12px', 
-            padding: '30px',
-            background: 'linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%)',
-            border: 'none'
-          }}>
-            <i className="bi bi-info-circle me-3" style={{ fontSize: '24px' }}></i>
-            <div>
-              <strong>No movies found</strong>
-              <p className="mb-0 mt-1">Please try a different filter or city.</p>
-            </div>
-          </div>
+          <div className="alert alert-info">No movies found.</div>
         ) : (
           <div className="row g-4">
+
             {movies.map((movie) => (
               <div key={movie.id} className="col-lg-3 col-md-4 col-sm-6">
+
                 <div
                   className="card movie-card h-100"
+                  style={{ cursor: 'pointer' }}
                   onClick={() => handleMovieClick(movie.id)}
                 >
-                  {/* Movie Poster Placeholder */}
-                  <div style={{
-                    height: '280px',
-                    background: `linear-gradient(135deg, var(--bms-red) 0%, var(--bms-red-dark) 100%)`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'white',
-                    fontSize: '48px',
-                    fontWeight: 'bold',
-                    position: 'relative',
-                    overflow: 'hidden'
-                  }}>
-                    <div style={{
-                      position: 'absolute',
-                      top: '50%',
-                      left: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      fontSize: '72px',
-                      opacity: 0.3
-                    }}>🎬</div>
-                    <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-                      <div style={{ fontSize: '14px', opacity: 0.9, marginBottom: '8px' }}>NOW SHOWING</div>
-                      <div style={{ fontSize: '20px', fontWeight: '700' }}>{movie.name.charAt(0)}</div>
-                    </div>
-                  </div>
-                  
+
+                  {/* Poster */}
+                  <img
+                    src={movie.posterUrl}
+                    alt={movie.name}
+                    style={{ height: '280px', width: '100%', objectFit: 'cover' }}
+                    onError={(e) => e.target.src = DEFAULT_POSTER}
+                  />
+
                   <div className="card-body">
-                    <h5 className="card-title" style={{ 
-                      fontSize: '18px', 
-                      fontWeight: '600',
-                      marginBottom: '12px',
-                      minHeight: '54px',
-                      display: 'flex',
-                      alignItems: 'center'
-                    }}>
-                      {movie.name}
-                    </h5>
-                    <div className="mb-3">
-                      <span className="badge bg-secondary me-2 mb-2" style={{ fontSize: '11px', padding: '6px 10px' }}>
-                        {movie.language}
-                      </span>
-                      <span className="badge bg-info mb-2" style={{ fontSize: '11px', padding: '6px 10px' }}>
-                        {movie.genre}
-                      </span>
+                    <h5 className="card-title">{movie.name}</h5>
+
+                    <div className="mb-2">
+                      <span className="badge bg-secondary me-2">{movie.language}</span>
+                      <span className="badge bg-info">{movie.genre}</span>
                     </div>
-                    <p className="text-muted mb-0" style={{ fontSize: '13px' }}>
-                      <i className="bi bi-clock me-1"></i>
+
+                    <p className="text-muted">
                       {movie.duration} min
                     </p>
                   </div>
+
                   <div className="card-footer">
                     <button className="btn btn-primary w-100">
-                      <i className="bi bi-calendar-event me-2"></i>
                       View Show Timings
                     </button>
                   </div>
+
                 </div>
+
               </div>
             ))}
+
           </div>
         )}
+
       </div>
     </div>
   );
