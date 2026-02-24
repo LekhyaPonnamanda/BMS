@@ -27,37 +27,37 @@ INSERT INTO snack (name, price, image_url) VALUES
 INSERT IGNORE INTO movies (name, language, genre, duration, poster_url) VALUES
 
 -- TELUGU
-('RRR', 'TELUGU', 'Action', 182, ''),
-('Pushpa 2', 'TELUGU', 'Action', 170, ''),
-('Guntur Kaaram', 'TELUGU', 'Action', 158, ''),
-('Hi Nanna', 'TELUGU', 'Drama', 155, ''),
+('RRR', 'TELUGU', 'Action', 182, 'images/RRR_Poster.jpg'),
+('Pushpa 2', 'TELUGU', 'Action', 170, 'images/pushpa2_poster.jpg'),
+('Guntur Kaaram', 'TELUGU', 'Action', 158, 'images/guntur_kaaram_poster.jpg'),
+('Hi Nanna', 'TELUGU', 'Drama', 155, 'images/hi_nanna_poster.jpg'),
 
 -- HINDI
-('Jawan', 'HINDI', 'Action', 169, ''),
-('Animal', 'HINDI', 'Action', 201, ''),
-('Dunki', 'HINDI', 'Comedy', 161, ''),
-('Stree 2', 'HINDI', 'Comedy', 140, ''),
+('Jawan', 'HINDI', 'Action', 169, 'images/jawan_poster.jpg'),
+('Animal', 'HINDI', 'Action', 201, 'images/animal_poster.jpg'),
+('Dunki', 'HINDI', 'Comedy', 161, 'images/dunki_poster.jpg'),
+('Stree 2', 'HINDI', 'Comedy', 140, 'images/stree2_poster.jpg'),
 
 -- KANNADA
-('KGF Chapter 2', 'KANNADA', 'Action', 168, ''),
-('Kantara', 'KANNADA', 'Drama', 148, ''),
-('Sapta Sagaradaache Ello', 'KANNADA', 'Drama', 150, ''),
-('Ghost', 'KANNADA', 'Action', 160, ''),
-('Kabzaa', 'KANNADA', 'Action', 134, ''),
+('KGF Chapter 2', 'KANNADA', 'Action', 168, 'images/kgf2_poster.webp'),
+('Kantara', 'KANNADA', 'Drama', 148, 'images/kantara_poster.jpg'),
+('Sapta Sagaradaache Ello', 'KANNADA', 'Drama', 150, 'images/sapta_poster.jpg'),
+('Ghost', 'KANNADA', 'Action', 160, 'images/ghost_poster.jpg'),
+('Kabzaa', 'KANNADA', 'Action', 134, 'images/kabzaa_poster.jpg'),
 
 -- TAMIL
-('Leo', 'TAMIL', 'Action', 164, 'https://image.tmdb.org/t/p/w500/leo.jpg'),
-('Jailer', 'TAMIL', 'Action', 168, 'https://image.tmdb.org/t/p/w500/jailer.jpg'),
-('Vikram', 'TAMIL', 'Action', 174, 'https://image.tmdb.org/t/p/w500/vikram.jpg'),
-('Indian 2', 'TAMIL', 'Action', 180, 'https://image.tmdb.org/t/p/w500/indian2.jpg'),
-('Thunivu', 'TAMIL', 'Action', 145, 'https://image.tmdb.org/t/p/w500/thunivu.jpg'),
+('Leo', 'TAMIL', 'Action', 164, 'images/leo_poster.jpg'),
+('Jailer', 'TAMIL', 'Action', 168, 'images/jailer_poster.jpg'),
+('Vikram', 'TAMIL', 'Action', 174, 'images/vikram_poster.jpg'),
+('Indian 2', 'TAMIL', 'Action', 180, 'images/indian_poster.jpg'),
+('Thunivu', 'TAMIL', 'Action', 145, 'images/thunivu_poster.jpg'),
 
 -- ENGLISH
-('Oppenheimer', 'ENGLISH', 'Drama', 180, 'https://image.tmdb.org/t/p/w500/oppenheimer.jpg'),
-('Barbie', 'ENGLISH', 'Comedy', 114, 'https://image.tmdb.org/t/p/w500/barbie.jpg'),
-('Dune Part Two', 'ENGLISH', 'Sci-Fi', 166, 'https://image.tmdb.org/t/p/w500/dune2.jpg'),
-('Deadpool 3', 'ENGLISH', 'Action', 130, 'https://image.tmdb.org/t/p/w500/deadpool3.jpg'),
-('Inside Out 2', 'ENGLISH', 'Animation', 100, 'https://image.tmdb.org/t/p/w500/insideout2.jpg');
+('Oppenheimer', 'ENGLISH', 'Drama', 180, 'images/oppen_poster.jpg'),
+('Barbie', 'ENGLISH', 'Comedy', 114, 'images/Barbie_poster.webp'),
+('Dune Part Two', 'ENGLISH', 'Sci-Fi', 166, 'images/dune_poster.jpg'),
+('Deadpool 3', 'ENGLISH', 'Action', 130, 'images/dead_poster.jpg'),
+('Inside Out 2', 'ENGLISH', 'Animation', 100, 'images/inside_poster.jpg');
 
 -- Insert Theatres
 INSERT INTO theatres (name, city) VALUES
