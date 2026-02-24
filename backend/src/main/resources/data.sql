@@ -29,7 +29,7 @@ INSERT IGNORE INTO movies (name, language, genre, duration, poster_url) VALUES
 -- TELUGU
 ('RRR', 'TELUGU', 'Action', 182, 'images/RRR_Poster.jpg'),
 ('Pushpa 2', 'TELUGU', 'Action', 170, 'images/pushpa2_poster.jpg'),
-('Guntur Kaaram', 'TELUGU', 'Action', 158, 'images/guntur_kaaram_poster.jpg'),
+('Guntur Kaaram', 'TELUGU', 'Action', 158, 'images/guntur_karam_poster.jpg'),
 ('Hi Nanna', 'TELUGU', 'Drama', 155, 'images/hi_nanna_poster.jpg'),
 
 -- HINDI
@@ -39,7 +39,7 @@ INSERT IGNORE INTO movies (name, language, genre, duration, poster_url) VALUES
 ('Stree 2', 'HINDI', 'Comedy', 140, 'images/stree2_poster.jpg'),
 
 -- KANNADA
-('KGF Chapter 2', 'KANNADA', 'Action', 168, 'images/kgf2_poster.webp'),
+('KGF Chapter 2', 'KANNADA', 'Action', 168, 'images/kgf_poster.webp'),
 ('Kantara', 'KANNADA', 'Drama', 148, 'images/kantara_poster.jpg'),
 ('Sapta Sagaradaache Ello', 'KANNADA', 'Drama', 150, 'images/sapta_poster.jpg'),
 ('Ghost', 'KANNADA', 'Action', 160, 'images/ghost_poster.jpg'),
@@ -48,7 +48,7 @@ INSERT IGNORE INTO movies (name, language, genre, duration, poster_url) VALUES
 -- TAMIL
 ('Leo', 'TAMIL', 'Action', 164, 'images/leo_poster.jpg'),
 ('Jailer', 'TAMIL', 'Action', 168, 'images/jailer_poster.jpg'),
-('Vikram', 'TAMIL', 'Action', 174, 'images/vikram_poster.jpg'),
+('Vikram', 'TAMIL', 'Action', 174, 'images/vikram_poster.webp'),
 ('Indian 2', 'TAMIL', 'Action', 180, 'images/indian_poster.jpg'),
 ('Thunivu', 'TAMIL', 'Action', 145, 'images/thunivu_poster.jpg'),
 
