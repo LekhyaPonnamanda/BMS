@@ -40,13 +40,30 @@ function BookingConfirmation() {
                 setError('Show information not found in booking.');
             }
 
-            // Refresh snack points and eligibility in Navbar after booking confirmation
-            if (window.refreshSnackPoints) {
-                window.refreshSnackPoints();
-            }
+            // Refresh snack eligibility in Navbar after booking confirmation
+            // NOTE: Do NOT refresh points here - it causes deducted snack points to be restored!
+            // Points are already managed by paymentCheckout and OrderSuccess components
             if (window.refreshSnackEligibility) {
                 window.refreshSnackEligibility();
             }
+
+            // Trigger coin animation for points earned (calculated as 1 point per ticket)
+            const pointsEarned = seatsData.length || 1; // 1 point per seat booked
+            setTimeout(() => {
+                if (window.triggerPointsAnimation) {
+                    window.triggerPointsAnimation(pointsEarned);
+                    console.log('🎉 Triggered animation for', pointsEarned, 'points earned');
+                }
+                
+                // After animation plays (2-3 seconds), force refresh points from backend
+                // This gets the newly earned points and displays them in navbar
+                setTimeout(() => {
+                    if (window.forceRefreshSnackPoints) {
+                        console.log('🔄 Force refreshing to show newly earned points');
+                        window.forceRefreshSnackPoints();
+                    }
+                }, 2500); // Animation duration
+            }, 500); // Delay to ensure navbar is ready
             
             // Store booking details for snacks ordering (navbar access)
             localStorage.setItem('lastBookingId', bookingId);

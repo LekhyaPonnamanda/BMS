@@ -16,7 +16,7 @@ public class Booking {
     private Long id;
 
     @NotNull(message = "Show is required")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "show_id", nullable = false)
     private Show show;
 

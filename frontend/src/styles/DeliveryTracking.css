@@ -1,0 +1,383 @@
+/* Real-Time Delivery Tracking Styles */
+
+.tracking-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tracking-container.loading,
+.tracking-container.error {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #666;
+}
+
+.tracking-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tracking-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tracking-header h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(180deg);
+}
+
+/* Order Info */
+.order-info {
+  padding: 20px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-weight: 600;
+  color: #333;
+}
+
+.info-row .value {
+  color: #666;
+  font-weight: 500;
+}
+
+.seat-highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white !important;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600 !important;
+  display: inline-block;
+}
+
+/* Status Timeline */
+.status-timeline {
+  padding: 30px 20px;
+}
+
+.progress-bar-container {
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+
+.status-indicators {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.status-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.status-indicator.active {
+  opacity: 1;
+}
+
+.indicator-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 2px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.status-indicator.active .indicator-dot {
+  background: white;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+.status-indicator span {
+  font-size: 0.75rem;
+  text-align: center;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Delivery Personnel Info */
+.delivery-personnel {
+  padding: 20px;
+  background: #e8f4f8;
+  border-left: 4px solid #17a2b8;
+}
+
+.delivery-personnel h5 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.personnel-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.personnel-card p {
+  margin: 10px 0;
+  color: #666;
+}
+
+.personnel-card strong {
+  color: #333;
+}
+
+.personnel-card a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.personnel-card a:hover {
+  text-decoration: underline;
+}
+
+.status-note {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem !important;
+  margin-top: 10px;
+  font-weight: 600 !important;
+}
+
+/* Timing Info */
+.timing-info {
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.timing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.timing-row:last-child {
+  border-bottom: none;
+}
+
+.timing-row .label {
+  font-weight: 600;
+  color: #333;
+}
+
+.timing-row .value {
+  color: #666;
+  font-weight: 500;
+}
+
+.highlight {
+  background: #fff3cd !important;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #856404 !important;
+  font-weight: 600 !important;
+}
+
+.success {
+  color: #28a745 !important;
+  font-weight: 600 !important;
+}
+
+/* Order Items */
+.order-items {
+  padding: 20px;
+  background: #f9f9f9;
+  border-top: 1px solid #ddd;
+}
+
+.order-items h5 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  color: #666;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-row .qty {
+  background: #e0e0e0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #333;
+}
+
+.item-row .price {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+/* Amount Breakdown */
+.amount-breakdown {
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-top: 1px solid #ddd;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.breakdown-row .amount {
+  font-weight: 700;
+  color: #d32f2f;
+}
+
+/* Delivery Notes */
+.delivery-notes {
+  padding: 20px;
+  background: #fffbea;
+  border-left: 4px solid #ffc107;
+}
+
+.delivery-notes p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Success Message */
+.success-message {
+  padding: 25px;
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.success-message h5 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.success-message p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tracking-container {
+    max-width: 100%;
+  }
+
+  .status-indicators {
+    font-size: 0.8rem;
+  }
+
+  .indicator-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .info-row,
+  .timing-row,
+  .breakdown-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .item-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

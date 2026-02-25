@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -6,10 +6,44 @@ function CartPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const { cart = [], snacks = [], userPoints = 0 } = location.state || {};
+  const { cart = [], snacks = [], userPoints: passedPoints = 0 } = location.state || {};
   
   const [cartItems, setCartItems] = useState(cart);
   const [error, setError] = useState(null);
+  const [userPoints, setUserPoints] = useState(passedPoints);
+
+  // Fetch most recent remaining points from localStorage on mount
+  useEffect(() => {
+    if (user?.id) {
+      const cached = localStorage.getItem(`snackPoints_${user.id}`);
+      if (cached) {
+        try {
+          const cachedData = JSON.parse(cached);
+          const remainingPoints = cachedData.points || 0;
+          setUserPoints(remainingPoints);
+          console.log('📦 CartPage: Loaded remaining points from localStorage:', remainingPoints);
+        } catch (e) {
+          console.error('Error parsing cached points:', e);
+        }
+      }
+    }
+    
+    // Listen for storage changes (when points are updated from other tabs/components)
+    const handleStorageChange = (e) => {
+      if (e.key === `snackPoints_${user?.id}` && e.newValue) {
+        try {
+          const newData = JSON.parse(e.newValue);
+          setUserPoints(newData.points || 0);
+          console.log('🔄 CartPage: Points updated via storage event:', newData.points);
+        } catch (err) {
+          console.error('Error parsing update:', err);
+        }
+      }
+    };
+    
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [user?.id]);
 
   // Calculate total function
   const calculateTotal = () => {
@@ -20,6 +54,16 @@ function CartPage() {
   const maxPoints = Math.min(userPoints, total);
   const [pointsToUse, setPointsToUse] = useState(Math.min(userPoints, total));
   const remainingToPay = total - pointsToUse;
+
+  // Recalculate pointsToUse when userPoints or total changes
+  useEffect(() => {
+    const newMaxPoints = Math.min(userPoints, total);
+    // Auto-adjust pointsToUse if it exceeds the new max
+    if (pointsToUse > newMaxPoints) {
+      setPointsToUse(newMaxPoints);
+      console.log('⚖️ Adjusted pointsToUse from', pointsToUse, 'to', newMaxPoints);
+    }
+  }, [userPoints, total]);
 
   const handleQuantityChange = (snackId, newQuantity) => {
     if (newQuantity < 1) {
@@ -38,6 +82,13 @@ function CartPage() {
       setError('Your cart is empty!');
       return;
     }
+    
+    console.log('🛒 Proceeding to payment with:', {
+      userPoints: userPoints,
+      pointsToUse: pointsToUse,
+      total: total,
+      remainingToPay: remainingToPay
+    });
     
     navigate('/payment-checkout', {
       state: {
@@ -196,6 +247,23 @@ function CartPage() {
               {/* Divider */}
               <hr className="my-4" />
 
+              {/* ✅ TOTAL CALCULATION SECTION - Made More Prominent */}
+              <div className="mb-4 p-3 border-2 rounded-3" style={{ borderColor: '#28a745', backgroundColor: '#f0f9f6' }}>
+                <h6 className="text-success mb-3" style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>
+                  💵 Total Calculation
+                </h6>
+                
+                <div className="d-flex justify-content-between mb-2">
+                  <span>Order Total:</span>
+                  <strong>₹{total}</strong>
+                </div>
+                
+                <div className="d-flex justify-content-between mb-3">
+                  <span>Your Available Points:</span>
+                  <strong className="text-primary">{userPoints}</strong>
+                </div>
+              </div>
+
               {/* Points Section */}
               <div className="mb-4 p-3 border rounded bg-light">
                 <h6 className="text-muted mb-3">🪙 Cine-Milestone Points</h6>
@@ -236,7 +304,7 @@ function CartPage() {
               </div>
 
               {/* Payment Breakdown */}
-              <div className="p-3 border rounded mb-4">
+              <div className="p-3 border rounded mb-4" style={{ backgroundColor: remainingToPay === 0 ? '#d4edda' : '#f8f9fa', borderColor: remainingToPay === 0 ? '#28a745' : '#dee2e6' }}>
                 <h6 className="text-muted mb-3">📊 Payment Breakdown</h6>
                 <div className="d-flex justify-content-between mb-2">
                   <span>Snack Price:</span>
@@ -249,19 +317,21 @@ function CartPage() {
                   </div>
                 )}
                 <hr />
-                <div className="d-flex justify-content-between mb-3">
+                <div className={`d-flex justify-content-between mb-3 ${remainingToPay === 0 ? 'text-success' : 'text-danger'}`}>
                   <h6>Amount to Pay:</h6>
-                  <h5 className="text-danger">₹{remainingToPay}</h5>
+                  <h5 style={{ color: remainingToPay === 0 ? '#28a745' : '#dc3545' }}>
+                    {remainingToPay === 0 ? '✅ ₹0' : `₹${remainingToPay}`}
+                  </h5>
                 </div>
 
                 {/* Status Message */}
                 <div className={`alert mb-0 ${pointsToUse >= total ? 'alert-success' : pointsToUse > 0 ? 'alert-info' : 'alert-warning'}`}>
                   {pointsToUse >= total ? (
-                    <small>✅ Order will use points entirely. No payment required!</small>
+                    <small>✅ <strong>Great!</strong> Your points will cover the entire order. No payment details needed!</small>
                   ) : pointsToUse > 0 ? (
-                    <small>ℹ️ Payment of ₹{remainingToPay} required. Points used partially.</small>
+                    <small>ℹ️ You'll pay <strong>₹{remainingToPay}</strong> + use <strong>{pointsToUse} points</strong></small>
                   ) : (
-                    <small>⚠️ No points used. Full payment required.</small>
+                    <small>⚠️ You'll need to pay the full amount: <strong>₹{total}</strong></small>
                   )}
                 </div>
               </div>

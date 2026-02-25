@@ -47,15 +47,40 @@ function Navbar() {
     }
   };
 
+  // Expose a global force refresh function (for after booking to get newly earned points)
+  window.forceRefreshSnackPoints = () => {
+    if (snackPointsRef.current && snackPointsRef.current.forceRefresh) {
+      snackPointsRef.current.forceRefresh();
+      console.log('🎯 Force refresh called - updating navbar with newly earned points');
+    }
+  };
+
   // Expose a global function to update points immediately (for snack orders) - ULTRA FAST
   window.updateSnackPointsImmediately = (newPoints) => {
+    console.log('📡 updateSnackPointsImmediately called with:', newPoints);
+    console.log('   snackPointsRef.current:', !!snackPointsRef.current);
+    console.log('   Has updatePoints method:', snackPointsRef.current?.updatePoints ? '✅ YES' : '❌ NO');
     if (snackPointsRef.current && snackPointsRef.current.updatePoints) {
       const t0 = performance.now();
       snackPointsRef.current.updatePoints(newPoints);
       const t1 = performance.now();
+      console.log('   ✅ updatePoints executed in ' + (t1 - t0).toFixed(3) + 'ms');
       if (t1 - t0 > 100) {
         console.warn('⚠️ Slow update detected:', (t1 - t0).toFixed(2) + 'ms');
       }
+    } else {
+      console.log('   ❌ FAILED: Ref not available or method not found');
+    }
+  };
+
+  // Expose a global function to trigger the coins animation (for booking rewards)
+  window.triggerPointsAnimation = (earnedPoints = 0) => {
+    console.log('🎉 triggerPointsAnimation called with:', earnedPoints, 'points');
+    if (snackPointsRef.current && snackPointsRef.current.triggerPointsAnimation) {
+      snackPointsRef.current.triggerPointsAnimation(earnedPoints);
+      console.log('   ✅ Animation triggered successfully');
+    } else {
+      console.log('   ❌ FAILED: Animation trigger not available');
     }
   };
 

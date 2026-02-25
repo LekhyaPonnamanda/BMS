@@ -1,0 +1,242 @@
+/* Snacks Ordering Widget Styles */
+
+.snacks-widget {
+  background: linear-gradient(135deg, #fff5f7 0%, #ffe8ee 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.snacks-widget.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.snacks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ff6b6b;
+  padding-bottom: 15px;
+}
+
+.snacks-header h4 {
+  margin: 0;
+  color: #d32f2f;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.seat-info {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Snacks Grid */
+.snacks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.snack-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.snack-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.snack-image {
+  width: 100%;
+  height: 120px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.snack-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.snack-details {
+  padding: 12px;
+  text-align: center;
+}
+
+.snack-details h5 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.snack-price {
+  color: #d32f2f;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.snack-details .btn {
+  width: 100%;
+  padding: 8px 4px;
+  font-size: 0.85rem;
+}
+
+/* Cart Summary */
+.cart-summary {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  border: 2px solid #ff6b6b;
+}
+
+.cart-summary h5 {
+  color: #d32f2f;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.cart-items {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.item-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.quantity-input {
+  width: 50px;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+}
+
+/* Payment Section */
+.payment-section {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.payment-section h6 {
+  color: #333;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.payment-options {
+  display: gap: 15px;
+}
+
+.points-section {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.points-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.points-section input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.points-section small {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.payment-summary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.payment-summary p {
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.payment-summary strong {
+  font-weight: 600;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-block:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 8px;
+  margin-bottom: 15px;
+}

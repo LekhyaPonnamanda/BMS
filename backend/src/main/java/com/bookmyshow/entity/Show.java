@@ -14,12 +14,12 @@ public class Show {
     private Long id;
 
     @NotNull(message = "Movie is required")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "movie_id", nullable = false)
     private Movie movie;
 
     @NotNull(message = "Theatre is required")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "theatre_id", nullable = false)
     private Theatre theatre;
 

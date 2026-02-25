@@ -59,10 +59,27 @@ function SnackOrder() {
       .catch(() => setError('Failed to load snacks'))
       .finally(() => setLoading(false));
     
-    // Fetch user points
-    axios.get(`http://localhost:8090/api/rewards/points/${user.id}`)
-      .then(res => setUserPoints(res.data))
-      .catch(() => setUserPoints(0));
+    // Fetch user points - use remaining points from localStorage if available
+    // localStorage has deductions applied, backend shows only earned points
+    const cached = localStorage.getItem(`snackPoints_${user.id}`);
+    if (cached) {
+      try {
+        const cachedData = JSON.parse(cached);
+        setUserPoints(cachedData.points || 0);
+        console.log('📦 Using REMAINING points from localStorage:', cachedData.points);
+      } catch (e) {
+        console.error('Error parsing cached points:', e);
+        // Fall back to backend
+        axios.get(`http://localhost:8090/api/rewards/points/${user.id}`)
+          .then(res => setUserPoints(res.data || 0))
+          .catch(() => setUserPoints(0));
+      }
+    } else {
+      // No cache, fetch from backend (first time user)
+      axios.get(`http://localhost:8090/api/rewards/points/${user.id}`)
+        .then(res => setUserPoints(res.data || 0))
+        .catch(() => setUserPoints(0));
+    }
   }, [bookingId, user, navigate, theatreId]);
 
   const handleAddToCart = (snackId, quantity) => {
@@ -151,7 +168,7 @@ function SnackOrder() {
                 <p className="text-muted mb-4">{eligibilityMessage}</p>
                 <div className="alert alert-info mb-4">
                   <strong>📋 Requirement:</strong>
-                  <p className="mb-0 mt-2">You need to book <strong>minimum 2 movie tickets within 15 minutes</strong> to unlock snack ordering!</p>
+                  <p className="mb-0 mt-2">You need to book <strong>at least 1 movie ticket</strong> to unlock snack ordering and earn reward points!</p>
                 </div>
                 <button 
                   className="btn btn-primary btn-lg"

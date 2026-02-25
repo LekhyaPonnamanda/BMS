@@ -35,20 +35,21 @@ public class SnackOrderController {
             List<Booking> bookings = bookingRepository.findByUserIdAndBookingTimeBetween(userId, windowStart, now);
             int bookingCount = bookings.size();
             
-            boolean isEligible = bookingCount >= 2;
+            // ✅ NEW: Users are eligible for snacks after ANY single booking (no minimum requirement)
+            boolean isEligible = bookingCount >= 1;
             
             response.put("eligible", isEligible);
             response.put("bookingCount", bookingCount);
-            response.put("requiredBookings", 2);
+            response.put("requiredBookings", 1);  // Changed from 2 to 1
             response.put("timeWindowMinutes", BOOKING_WINDOW_MINUTES);
             
             if (isEligible) {
-                response.put("message", "✅ You qualify for snacks! You have " + bookingCount + " bookings in last 15 minutes.");
+                response.put("message", "✅ You can order snacks! Rewards earned from your booking (" + bookingCount + " booking(s)).");
             } else {
-                response.put("message", "⏳ You need minimum 2 bookings within 15 minutes. Currently: " + bookingCount + "/2");
+                response.put("message", "⏳ You need to complete a ticket booking first to order snacks.");
             }
             
-            System.out.println("🍿 Snack eligibility check for userId " + userId + ": " + (isEligible ? "ELIGIBLE" : "NOT ELIGIBLE") + " (" + bookingCount + " bookings)");
+            System.out.println("🍿 Snack eligibility check for userId " + userId + ": " + (isEligible ? "ELIGIBLE" : "NOT ELIGIBLE") + " (" + bookingCount + " booking(s))");
             
             return ResponseEntity.ok(response);
         } catch (Exception e) {
@@ -83,7 +84,24 @@ public class SnackOrderController {
 
             int pointsToUse = Integer.parseInt(orderRequest.get("pointsToUse").toString());
 
-            Map<String, Object> result = snackOrderService.placeOrderWithPoints(userId, bookingId, items, pointsToUse);
+            // 📽️ Extract delivery timing preferences
+            String deliveryTiming = (String) orderRequest.get("deliveryTiming");
+            if (deliveryTiming == null) {
+                deliveryTiming = "during-movie"; // default
+            }
+            
+            String deliveryWindow = (String) orderRequest.get("deliveryWindow");
+            String seatNumbers = (String) orderRequest.get("seatNumbers");
+
+            Map<String, Object> result = snackOrderService.placeOrderWithPoints(
+                userId, 
+                bookingId, 
+                items, 
+                pointsToUse,
+                deliveryTiming,
+                deliveryWindow,
+                seatNumbers
+            );
             return ResponseEntity.ok(result);
             
         } catch (NumberFormatException e) {

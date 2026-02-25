@@ -8,9 +8,9 @@ function OrderSuccess() {
   const { orderData = {}, orderDetails = {} } = location.state || {};
   const [pointsNotification, setPointsNotification] = useState(null);
 
-  // Refresh snack points immediately when order is confirmed
+  // Set up notification handler for points deduction
   useEffect(() => {
-    console.log('📦 Order success page loaded. Fetching updated points...');
+    console.log('📦 Order success page loaded. Points deduction already handled by PaymentCheckout.');
     
     // Set up global notification handler
     window.showPointsNotification = (oldPoints, newPoints, reduced) => {
@@ -24,18 +24,13 @@ function OrderSuccess() {
       setTimeout(() => setPointsNotification(null), 5000);
     };
     
-    if (window.refreshSnackPoints) {
-      window.refreshSnackPoints();
-      console.log('✅ Points refresh called');
-      
-      // Call again after 1 second for extra guarantee
-      setTimeout(() => {
-        if (window.refreshSnackPoints) {
-          window.refreshSnackPoints();
-          console.log('✅ Second points refresh called');
-        }
-      }, 1000);
-    }
+    // NOTE: We do NOT call refreshSnackPoints() here because:
+    // 1. PaymentCheckout already updated localStorage with deducted points
+    // 2. The backend shows EARNED points, not REMAINING points after deductions
+    // 3. Calling refresh() would overwrite the deductions with original values
+    // 4. Points are persisted in localStorage and will be loaded from there
+    
+    console.log('✅ OrderSuccess component ready (no refresh called)');
   }, []);
 
   const { items = [], snacks = [], total = 0, pointsUsed = 0, moneyPaid = 0 } = orderDetails;

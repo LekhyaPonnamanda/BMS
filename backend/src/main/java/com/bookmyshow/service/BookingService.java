@@ -122,8 +122,16 @@ public class BookingService {
         booking.setBookingTime(LocalDateTime.now());
         Booking savedBooking = bookingRepository.save(booking);
 
-        // ✅ reward call
-        snackRewardService.processBookingForRewards(request.getUserId());
+        // ✅ Award reward points immediately after successful booking
+        // No minimum requirement - every successful booking gets points
+        // Points expire in 15 minutes
+        try {
+            snackRewardService.awardPointsForSuccessfulBooking(request.getUserId(), savedBooking.getId());
+            System.out.println("✅ Reward points awarded for booking ID: " + savedBooking.getId());
+        } catch (Exception e) {
+            System.out.println("⚠️ Warning: Failed to award reward points: " + e.getMessage());
+            // Don't fail the booking if reward awarding fails
+        }
 
         List<BookingSeat> bookingSeats = new ArrayList<>();
         for (ShowSeat ss : showSeats) {
